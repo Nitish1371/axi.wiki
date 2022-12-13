@@ -45,7 +45,11 @@ The below table shows the **AxBURST** signal encoding. Here ** AxBURST **indicat
 
 **Table:**    
 
-|  AxBURST[1:0] |  Burst type  |
+|**AxBURST[1:0]**|**Burst type**|
+|0b00|FIXED|
+|0b01|INCR|
+|0b10|WRAP|
+
 
 
 
