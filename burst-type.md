@@ -24,16 +24,15 @@ The following restrictions apply to wrapping bursts:
 
 * the length of the burst must be 2, 4, 8, or 16 transfers.
 
-The behavior of a wrapping burst is:
+Calculation of a wrapping boundary is:  
 
-* The lowest address used by the burst is aligned to the total size of the data to be transferred, that is, to ((size of each transfer in the burst) × (number of transfers in the burst)). This address is defined as the wrap boundary.
+1. **Lower wrap boundary**= start_address - (start_address % total transaction size)  
+     
+2. **Upper wrap boundary**=  Lower wrap boundary + total transaction size.  
 
-* After each transfer, the address increments in the same way as for an INCR burst. However, if this incremented address is ((wrap boundary) + (total size of data to be transferred))
+   [here total transaction size = (beat length * size)]  
 
-then the address wraps round to the wrap boundary.
-
-The first transfer in the burst can use an address that is higher than the wrap boundary, subject to the restrictions that apply to wrapping bursts. This means that the address wraps for any WRAP burst for which the first address is higher than the wrap boundary.
-
+Then the address wraps round to the wrap boundary.
 
 ### The burst type is specified by:
 
