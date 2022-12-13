@@ -33,3 +33,19 @@ The behavior of a wrapping burst is:
 then the address wraps round to the wrap boundary.
 
 The first transfer in the burst can use an address that is higher than the wrap boundary, subject to the restrictions that apply to wrapping bursts. This means that the address wraps for any WRAP burst for which the first address is higher than the wrap boundary.
+
+
+### The burst type is specified by:
+
+* **ARBURST[1:0]**, for read transfers
+
+* **AWBURST[1:0]**, for write transfers.
+
+The below table shows the **AxBURST** signal encoding. Here ** AxBURST **indicates **ARBURST** or **AWBURST**.  
+
+**Table:**    
+
+|  AxBURST[1:0] |  Burst type  |
+
+
+
