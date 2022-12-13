@@ -41,11 +41,12 @@ The first transfer in the burst can use an address that is higher than the wrap 
 
 * **AWBURST[1:0]**, for write transfers.
 
-The below table shows the **AxBURST** signal encoding. Here ** AxBURST **indicates **ARBURST** or **AWBURST**.  
+The below table shows the **AxBURST** signal encoding. Here **AxBURST**indicates **ARBURST** or **AWBURST**.  
 
 **Table:**    
 
-|**AxBURST[1:0]**|**Burst type**|
+|**AxBURST[1:0]** | **Burst type**|
+|:--|:---------------------- |
 |0b00|FIXED|
 |0b01|INCR|
 |0b10|WRAP|
