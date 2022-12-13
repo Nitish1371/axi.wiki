@@ -42,7 +42,7 @@ Then the address wraps round to the wrap boundary.
 
 **Example**
 ```
- Given start_addr = 0X1004 , awsize = 2, awlen = 3 
+ Given start_addr = 0X40 , awsize = 2, awlen = 3 
 
 Now,
 size of transaction (burst size) = 2 ^ awsize 
@@ -57,17 +57,17 @@ total no of transfers   = burst length X size of transaction
                           = 16
 
 Lower boundary     = INT(start_addr / (burst length X size of transaction)) X (burst length X size of transaction)
-                   = INT(4100 / 16) X 16  [0X1004 in decimal is 4100]
-                   = 256 X 16
-                   = 4096 
-                   = 0X1000 [in hex]
+                   = INT(64 / 16) X 16  [0X40 in decimal is 64]
+                   = 4 X 16
+                   = 64 
+                   = 0X40 [in hex]
 
 Upper boundary   = Lower boundary + total no of transactions
-                   = 0X1000 + 16 [0X10 in hex]
-                   = 0X1010
+                   = 0X40 + 16 [0X10 in hex]
+                   = 0X50
 
-The address will be incremented as : 0X1004, 0X1008, 0X100c, 0X1000 (0X1010 should be next, but this occurs at upper boundary address, so next 
-                                         address will be wrapping to lower boundary 0X1000)  
+The address will be incremented as : 0X40, 0X44, 0X48, 0X40 (0X52 should be next, but this occurs at upper boundary address, so next 
+                                         address will be wrapping to lower boundary 0X40)  
 ```
 ### The burst type is specified by:
 
