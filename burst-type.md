@@ -18,7 +18,29 @@ For e.g. let us assume a scenario where start_addr = 0, write data bus width (wd
 ### INCR
 Incrementing. In an incrementing burst, the address for each transfer in the burst is an increment of the address for the previous transfer. The increment value depends on the size of the transfer. For example, the address for each transfer in a burst with a size of four bytes is the previous address plus four.
 
-This burst type is used for accesses to normal sequential memory.
+This burst type is used for accesses to normal sequential memory.  
+
+**Example**
+```
+ Given start_addr = 0X00 , awsize = 2, awlen = 3 
+
+Now,
+size of transaction (burst size) = 2 ^ awsize 
+                                 = 2 ^ 2 
+                                 = 4
+burst length = awlen + 1
+             = 3 + 1 
+             = 4
+
+total no of transfers   = burst length X size of transaction
+                          = 4 X 4
+                          = 16
+
+Next Address = Previous address + burst size
+
+The address will be incremented as : 0X00, 0X04, 0X08, 0X12 
+
+```
 
 ### WRAP
 A wrapping burst is similar to an incrementing burst, except that the address wraps around to a lower address if an upper address limit is reached.
@@ -65,6 +87,8 @@ Lower boundary     = INT(start_addr / (burst length X size of transaction)) X (b
 Upper boundary   = Lower boundary + total no of transactions
                    = 0X40 + 16 [0X10 in hex]
                    = 0X50
+
+Next Address = Previous address + burst size
 
 The address will be incremented as : 0X40, 0X44, 0X48, 0X40 (0X52 should be next, but this occurs at upper boundary address, so next 
                                          address will be wrapping to lower boundary 0X40)  
