@@ -61,6 +61,10 @@ The data is reassembled from the two 16-bit chunks (0xAABB and 0xCCDD) to form t
 
 https://www.linkedin.com/pulse/constraint-axi-4kb-boundary-mohamed-irsath-i-auunc
 
+### Response signal
+
+![image](https://github.com/user-attachments/assets/f98db2d5-bfb1-4c5b-bffa-975d0c827a0b)
+
 ### write interleaving.
 
 ### what is exclusive access and how the master known it is exclusive access.
@@ -154,3 +158,25 @@ address if an upper address limit is reached.
 The following restrictions apply to wrapping bursts:
 • the start address must be aligned to the size of each transfer
 • the length of the burst must be 2, 4, 8, or 16 transfers
+
+### Access permissions 
+
+AXI provides access permissions signals that can be used to protect against illegal transactions:
+• ARPROT[2:0] defines the access permissions for read accesses
+• AWPROT[2:0] defines the access permissions for write accesses.
+The term AxPROT refers collectively to the ARPROT and AWPROT signals.
+
+• AxPROT[0] (P) identifies an access as unprivileged or privileged:
+o 1 indicates privileged access.
+o 0 indicates unprivileged access.
+Although some processors support multiple levels of privilege, the only distinction that AXI can
+provide is between privileged and unprivileged access.
+
+• AxPROT[1] (NS) identifies an access as Secure or Non-secure:
+o 1 indicates a Non-secure transaction.
+o 0 indicates a Secure transaction.
+Ex- When secure/NS master try to access the S/NS slave at that time AXPROT[1] is use to S/NS the master .
+
+• AxPROT[2] (I) indicates whether the transaction is an instruction access or a data access:
+o 1 indicates an instruction access.
+o 0 indicates a data access.
