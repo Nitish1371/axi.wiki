@@ -180,3 +180,42 @@ Ex- When secure/NS master try to access the S/NS slave at that time AXPROT[1] is
 • AxPROT[2] (I) indicates whether the transaction is an instruction access or a data access:
 o 1 indicates an instruction access.
 o 0 indicates a data access.
+
+### explain the write case in AXI for size siganl reference  
+
+In the AXI (Advanced eXtensible Interface) protocol, the size signal plays an important role in specifying the size of the data being transferred for read and write transactions. It is part of the AWLEN signal for write transactions, which helps the master indicate how many beats of data are to be transferred in a burst. Specifically, the size signal in AXI refers to the transfer size, or the size of each data beat within the transaction.
+
+Write Transaction Overview in AXI
+In the AXI protocol, a write transaction involves the following key phases:
+
+Address Phase: The master sends an address and control information to the slave through the AWADDR, AWLEN, AWSIZE, and AWBURST signals.
+Data Phase: The master sends the data to the slave via the WDATA signal, and the slave sends a response via the BRESP signal.
+AWSIZE (Size Signal) in AXI
+The AWSIZE signal is part of the address channel of an AXI write transaction. It indicates the size of the data being transferred in each beat of the burst, i.e., the width of each data transfer in the burst. This signal is used to determine how many bits each data beat will transfer.
+
+The size value is represented as a 2-bit signal, where the value specifies the number of bits per data beat.
+AWSIZE Encoding
+00 → 1 byte (8 bits)
+01 → 2 bytes (16 bits)
+10 → 4 bytes (32 bits)
+11 → 8 bytes (64 bits)
+Usage of AWSIZE in Write Transactions
+The AWSIZE signal is used by the master to indicate the size of each individual data word (or data beat) in the write burst.
+The value set on AWSIZE will determine how much data is sent per cycle on the WDATA signal.
+For example, if AWSIZE = 10 (32 bits), then each data beat will transfer 32 bits of data in the WDATA signal.
+Write Burst Example
+Let's walk through an example of a write burst using the AWSIZE signal:
+
+Master Initiates Write: The master sends the address and control information. Suppose:
+
+AWADDR = 0x1000: the starting address.
+AWSIZE = 01: which indicates that the size of each data beat is 2 bytes (16 bits).
+AWLEN = 3: means a total of 4 data beats (burst length = 3 + 1).
+AWBURST = 01: this indicates an incrementing burst type (i.e., the address increments after each beat).
+Data Transfer Phase: The master sends 4 data beats, each containing 2 bytes (16 bits):
+
+First data beat: WDATA = 0x1234 (2 bytes of data).
+Second data beat: WDATA = 0x5678 (2 bytes of data).
+Third data beat: WDATA = 0x9ABC (2 bytes of data).
+Fourth data beat: WDATA = 0xDEF0 (2 bytes of data).
+Completion: After all data beats are transferred, the slave acknowledges with a write response (via BRESP).
