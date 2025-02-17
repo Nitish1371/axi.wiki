@@ -219,3 +219,43 @@ Second data beat: WDATA = 0x5678 (2 bytes of data).
 Third data beat: WDATA = 0x9ABC (2 bytes of data).
 Fourth data beat: WDATA = 0xDEF0 (2 bytes of data).
 Completion: After all data beats are transferred, the slave acknowledges with a write response (via BRESP).
+
+### What happens when two AXI masters issue read transactions with the same Read ID (RID) to the same slave, and how does the interconnect handle such a scenario?"  
+
+Now, if you have two masters and one slave, and both masters issue a read request using the same RID, the interconnect’s role becomes crucial in ensuring that the responses are properly handled.
+
+**Let’s break it down step by step to understand the interconnect’s role:**
+
+**1. Transaction Routing by Interconnect:**  
+When each master sends a read request to the interconnect, the interconnect is responsible for routing the transaction to the correct slave.
+Both masters can independently send read requests with the same RID (even though ideally, each transaction from each master should have unique IDs to avoid confusion).
+The interconnect will check the address and forward the request to the slave.
+The slave will process the read request and prepare the data to send back. However, since both masters are using the same RID, this can cause confusion when the response comes back.
+
+**2. Handling the Same RID for Different Masters:**  
+Uniqueness of RID: The RID is important because it ties together a read request with its corresponding read response (on the R channel). Normally, the RID helps the interconnect and the masters know which response belongs to which request.
+If both masters use the same RID, the interconnect might get confused about which response should be routed back to which master. Normally, the interconnect would associate the RID with a specific master and forward the RRESP and RDATA back to the correct master based on the RID.
+In the case of two masters using the same RID, the interconnect faces ambiguity in terms of which master should receive the response, as both requests are tied to the same identifier.
+
+**3. What Happens at the Interconnect Level:**  
+Potential Race Condition: The interconnect may experience a race condition where it has to decide which master should receive the response because both requests have the same RID. This could lead to incorrect or mismatched responses.
+To resolve this, the interconnect may prioritize one of the masters (based on an arbitration scheme or priority settings) and send the response to that master. However, this could cause problems if both masters expect a response with the same RID at the same time.
+The interconnect may also implement read response multiplexing where it maps the RID back to the correct master using the master ID or other means. This way, it can ensure that the correct master gets the response even if both requests use the same RID.
+
+**4. Solution to Prevent Ambiguity:**  
+Unique RIDs: Typically, each read transaction from each master should have a unique RID to avoid such issues. AXI’s design assumes that RIDs should be unique per master to prevent ambiguity and to track which response belongs to which request.
+If both masters use the same RID, this is a violation of AXI's best practices or the specification. The interconnect may handle this through arbitration or other internal mechanisms, but it could lead to non-ideal behavior in the system.  
+
+**What Exactly Does the Interconnect Do?**  
+1. The interconnect receives the read requests from Master 1 and Master 2, both with the same RID.
+2. The interconnect routes both read requests to the same slave.
+3. The slave processes the read request and prepares to send back the read data.
+4. Since both requests share the same RID, the interconnect needs to handle the responses carefully:
+*   It needs to ensure the correct master receives the correct response.
+*    If the interconnect doesn't have an explicit RID mapping mechanism, it could face a conflict about which master to send the response to.
+
+The interconnect might:
+
+* Use arbitration (e.g., giving priority to one master over the other) to send the response back to the first master that issued the read request.
+* Possibly ignore the second master’s request until the first request is resolved.
+* Depending on how the interconnect is designed, this may lead to problems, such as the second master never receiving the correct data.
