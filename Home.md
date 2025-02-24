@@ -259,3 +259,7 @@ The interconnect might:
 * Use arbitration (e.g., giving priority to one master over the other) to send the response back to the first master that issued the read request.
 * Possibly ignore the second master’s request until the first request is resolved.
 * Depending on how the interconnect is designed, this may lead to problems, such as the second master never receiving the correct data.
+
+## AXI INTERCONNECT  
+
+https://www.allaboutcircuits.com/technical-articles/what-are-axi-interconnects-tutorial-master-slave-digital-logic/
